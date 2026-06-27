@@ -1,0 +1,255 @@
+.features {
+  padding: var(--section-pad) 0;
+  position: relative;
+}
+
+/* Section header */
+.features__header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 4rem;
+}
+
+.features__eyebrow {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--forsythia);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 1rem;
+}
+
+.features__heading {
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  color: var(--arctic-powder);
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.features__sub {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* ── BENTO GRID (desktop) ─────────────────────────────────────── */
+.features__bento {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto auto;
+  gap: 1rem;
+}
+
+/* Card base */
+.bento-card {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.75rem;
+  overflow: hidden;
+  cursor: default;
+  transition:
+    border-color var(--motion-micro-max),
+    transform var(--motion-micro-max),
+    background var(--motion-micro-max);
+  will-change: transform, border-color;
+}
+
+.bento-card--active {
+  border-color: rgba(255, 200, 1, 0.3);
+  background: rgba(17, 76, 90, 0.6);
+  transform: translateY(-3px);
+}
+
+/* Size variants → grid placement */
+.bento-card--large  { grid-column: span 5; grid-row: span 2; }
+.bento-card--medium { grid-column: span 4; }
+.bento-card--small  { grid-column: span 3; }
+
+/* Glow overlay */
+.bento-card__glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(255,200,1,0.07), transparent 70%);
+  opacity: 0;
+  transition: opacity var(--motion-micro-max);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.bento-card--active .bento-card__glow {
+  opacity: 1;
+}
+
+/* Card content */
+.bento-card__icon {
+  margin-bottom: 1rem;
+}
+
+.bento-card__tag {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--deep-saffron);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: rgba(255, 153, 50, 0.1);
+  border: 1px solid rgba(255, 153, 50, 0.2);
+  padding: 0.25rem 0.625rem;
+  border-radius: 100px;
+  margin-bottom: 0.75rem;
+}
+
+.bento-card__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-weight: 700;
+  color: var(--arctic-powder);
+  margin-bottom: 0.75rem;
+}
+
+.bento-card__desc {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin-bottom: 1.25rem;
+}
+
+.bento-card__metric {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  margin-top: auto;
+}
+
+.bento-card__metric-value {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--forsythia);
+}
+
+.bento-card__metric-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ── ACCORDION (mobile — hidden on desktop) ──────────────────── */
+.features__accordion {
+  display: none;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.accordion-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color var(--motion-layout);
+}
+
+.accordion-item--open {
+  border-color: rgba(255, 200, 1, 0.3);
+}
+
+.accordion-item__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 1.125rem 1.25rem;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  color: var(--arctic-powder);
+  transition: background var(--motion-micro);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.accordion-item__trigger:hover {
+  background: rgba(217, 232, 226, 0.04);
+}
+
+.accordion-item__icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.accordion-item__title {
+  flex: 1;
+  font-family: var(--font-heading);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.accordion-item__chevron {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  transition: transform var(--motion-layout), color var(--motion-micro);
+}
+
+.accordion-item--open .accordion-item__chevron {
+  transform: rotate(180deg);
+  color: var(--forsythia);
+}
+
+/* Panel — native CSS max-height transition, NO Framer Motion */
+.accordion-item__panel {
+  max-height: 0;
+  overflow: hidden;
+  /* Layout reflow: 300–400ms ease-in-out per spec */
+  transition: max-height var(--motion-layout-max);
+}
+
+.accordion-item--open .accordion-item__panel {
+  max-height: 360px;
+}
+
+.accordion-item__body {
+  padding: 0 1.25rem 1.25rem;
+}
+
+.accordion-item__desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin-bottom: 1rem;
+}
+
+.accordion-item__metric {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.accordion-item__metric-value {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--forsythia);
+}
+
+.accordion-item__metric-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ── Responsive breakpoints ──────────────────────────────────── */
+@media (max-width: 1024px) {
+  .bento-card--large  { grid-column: span 6; }
+  .bento-card--medium { grid-column: span 6; }
+  .bento-card--small  { grid-column: span 4; }
+}
+
+@media (max-width: 767px) {
+  /* Hide bento, show accordion */
+  .features__bento     { display: none; }
+  .features__accordion { display: flex; }
+}
